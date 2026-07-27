@@ -1,0 +1,68 @@
+- The BB84 protocol is a quantum key distribution (QKD) method developed by Charles Bennett and Gilles Brassard in 1984. 
+- It allows two parties (Alice and Bob) to generate a shared, unbreakable secret key using the physical laws of quantum mechanics to immediately detect any eavesdropping.
+
+How the Protocol Works?
+- The BB84 protocol leverages the fact that measuring a quantum particle alters its state, making unauthorized interception immediately apparent to the sender and receiver. 
+- It is carried out through the following core steps:
+
+1. The Quantum Exchange
+Alice encodes bits (0s and 1s) by preparing single photons in one of two distinct "bases"—the rectilinear basis (+) or the diagonal basis (×).
+
+Rectilinear Basis (+): 
+- Horizontal polarization represents 0; vertical polarization represents 1.
+
+Diagonal Basis (×): 
+- 45 degree polarization represents 0; -45 degree polarization represents 1.
+
+- Alice randomly chooses a basis and a corresponding bit to send a polarized photon over a quantum channel. 
+- Bob, knowing only the photon has arrived, randomly chooses his own measurement basis (+ or ×) to intercept it.
+
+2. Sifting the Keys
+- Once the transmission is complete, Alice and Bob communicate over a public classical channel to announce the bases they used for each photon.
+- If Bob used the same basis as Alice, his measurement is guaranteed to be correct, and that bit is kept to build the shared secret key.
+- If Bob used a different basis, the measurement is discarded because the result will be purely random.
+- After discarding the unmatched instances, the remaining sequence of bits is known as the sifted key.
+
+3. Eavesdropper Detection
+- To ensure no one has intercepted the communication (commonly personified by an eavesdropper named "Eve"), Alice and Bob publicly compare a random subset of their sifted key bits.
+- Because of the No-Cloning Theorem, Eve cannot perfectly copy or measure the photons without permanently altering their states. 
+- If Eve measures a photon in the wrong basis and sends it on to Bob, she introduces statistical errors. 
+- If the error rate in the test subset exceeds a predetermined threshold, Alice and Bob know an eavesdropper is present, and they completely discard the key and start over
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+The BB84 protocol consists of the following steps:
+
+1. Alice generates a random sequence of bits and encodes each bit into a randomly chosen polarization state using one of two bases: Rectilinear (R) or Diagonal (D).
+2. However, when information is encoded in non-orthogonal quantum states, such as single photons with polarization directions 0, 45, 90, and 135 degrees
+3. Alice sends the encoded photons to Bob through the quantum channel.
+4. Bob randomly chooses one of the two bases to measure the polarization of each photon he receives from Alice.
+5. Bob measures each photon and records the results as either a 0 or a 1.
+6. After the transmission, Alice and Bob publicly disclose the bases they used for each bit over the classical channel.
+7. Alice and Bob discard the bits where the bases did not match.
+8. The remaining bits form the sifted key.
+9. To ensure the security of the key, Alice and Bob perform a test to detect any potential eavesdropping by comparing a subset of their sifted key over the classical channel.
+10. Finally, they use error correction and privacy amplification techniques to extract a shorter, but secure, shared secret key.
+
+Imp-
+-Alice and Bob compare only a random subset of the sifted key.
+- The comparison is performed over the authenticated classical communication channel, not the quantum channel.
+    Quantum Channel --> Photon transmission
+    Classical Channel --> Basis comparison, Error estimation, Error correction, Privacy amplification
+-The revealed bits are discarded and never become part of the final key.
+-The comparison estimates the Quantum Bit Error Rate (QBER).
+-A low QBER suggests the channel is secure enough to continue.
+-A high QBER indicates possible eavesdropping or excessive noise, so the protocol is aborted.
+-Error correction reconciles differences between Alice's and Bob's keys.
+-Privacy amplification compresses the reconciled key to remove any information an attacker might possess.
+-Measuring in the same basis yields the correct bit (ideally 100% accuracy).
+-Measuring in a different basis produces a random outcome, giving only a 50% probability of matching the original bit.
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+## Refer bb84 implementation:
+Using Amazon braket: https://github.com/ShubhamVidap18/Quantum-Key-Distribution/blob/main/BB84_Quantum_Key_Distribution_Simulation_using_Amazon_Braket.ipynb
+Using Qiskit: https://github.com/ShubhamVidap18/Quantum-Key-Distribution/blob/main/BB84_Quantum_Cryptography_Algorithm_using_Qiskit.ipynb
+
+## Refer error-correction implementation
+https://github.com/ShubhamVidap18/Quantum-Key-Distribution/blob/main/error_correction.ipynb
